@@ -20,3 +20,11 @@
   * DDoS támadás az egyes komponensek ellen - túl sok kérés egységnyi időn belül, azonos IP címről -> IP tiltása bizonyos ideig (implementáció???)
 • Jogosultsági szint emelése
   * Felhasználó adminisztrátori jogosultságokhoz jut - autorizációs komponens + session control + újabb adminisztrátort nem lehet létrehozni
+
+### Amik még kellenek:
+* Use case diagramok - Zsolti - 2020.10.11.
+* Adatfolyam ábra - Ádám - 2020.10.11.
+* Komponens diagram - TBD
+* Szekvencia diagram - TBD
+
+Következő meeting: legkésőbb 2020.10.13. 20:00
