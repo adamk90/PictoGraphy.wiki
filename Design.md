@@ -10,15 +10,15 @@
   * Képfeltöltésnél (megjegyzésnél, letöltésnél, törlésnél...) a feltöltést a támadó elkapja és módosítva küldi tovább a szervernek - SSL kapcsolat
   * Regisztrációnál módosított adatok beküldése - SSL kapcsolat
   * Adminisztrátor tevékenységét elkapják és módosítják - SSL kapcsolat
-• Tevékenységek letagadása
+* Tevékenységek letagadása
   * Adminisztrátor indokolatlanul letöröl valakit - naplózás (read only)
   * "Nem én írtam azt a megjegyzést", "nem én töltöttem fel az a képet", "nem én töltöttem le"... - naplózás (IP cím)
-• Információ szivárgás
+* Információ szivárgás
   * Jelszavakhoz hozzáférés, ha valaki feltöri az adatbázist - jelszavakat nem tárolunk, csak a hash-üket
   * Képekhez való hozzáférés, ha valaki feltöri az adatbázist - titkosítás (egy master kulccsal)
-• Szolgáltatás megtagadás
+* Szolgáltatás megtagadás
   * DDoS támadás az egyes komponensek ellen - túl sok kérés egységnyi időn belül, azonos IP címről -> IP tiltása bizonyos ideig (implementáció???)
-• Jogosultsági szint emelése
+* Jogosultsági szint emelése
   * Felhasználó adminisztrátori jogosultságokhoz jut - autorizációs komponens + session control + újabb adminisztrátort nem lehet létrehozni
 
 ### Amik még kellenek:
@@ -27,4 +27,4 @@
 * Komponens diagram - TBD
 * Szekvencia diagram - TBD
 
-Következő meeting: legkésőbb 2020.10.13. 20:00
+**Következő meeting: legkésőbb 2020.10.13. 20:00**
