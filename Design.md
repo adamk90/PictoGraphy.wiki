@@ -26,6 +26,8 @@
      * CAFF törlés
      * Felhasználó törlés
      * Felhasználó adat módosítás/törlés
+     * Megjegyzés írása
+     * Megjegyzés törlése
 * Információ szivárgás
   * Jelszavakhoz hozzáférés, ha valaki feltöri az adatbázist - jelszavakat nem tárolunk, csak a hash-üket
   * Képekhez való hozzáférés, ha valaki feltöri az adatbázist - titkosítás (egy master kulccsal)
