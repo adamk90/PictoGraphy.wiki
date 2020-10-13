@@ -9,7 +9,7 @@
 ### Lehetséges támadások:
 
 * Megszemélyesítés
-  * Egy felhasználó egy másik felhasználónak adja ki magát - jelszóra vonatkozó követelmények; session control
+  * Egy felhasználó egy másik felhasználónak adja ki magát - jelszóra vonatkozó követelmények (legalább 8 karakter, tartalmazzon legalább egy kisbetűt, legalább egy nagybetűt, legalább egy számot és legalább egy speciális karaktert); session control
 * Hamisítás
   * Képfeltöltésnél (megjegyzésnél, letöltésnél, törlésnél...) a feltöltést a támadó elkapja és módosítva küldi tovább a szervernek - SSL kapcsolat
   * Regisztrációnál módosított adatok beküldése - SSL kapcsolat
@@ -17,7 +17,15 @@
   * Regisztrációnál lehetséges olyan e-mailt megadni, ami nem az övé - e-mail verifikáció ezt megoldaná, de ettől eltekintünk a megvalósítás során
 * Tevékenységek letagadása
   * Adminisztrátor indokolatlanul letöröl valakit - naplózás (read only)
-  * "Nem én írtam azt a megjegyzést", "nem én töltöttem fel az a képet", "nem én töltöttem le"... - naplózás (IP cím)
+  * "Nem én írtam azt a megjegyzést", "nem én töltöttem fel az a képet", "nem én töltöttem le"... - naplózás (időbélyeg, IP cím, tevékenység); naplózott tevékenységek:
+     * Regisztráció
+     * Bejelentkezés
+     * Tranzakció
+     * CAFF letöltés
+     * CAFF feltöltés
+     * CAFF törlés
+     * Felhasználó törlés
+     * Felhasználó adat módosítás/törlés
 * Információ szivárgás
   * Jelszavakhoz hozzáférés, ha valaki feltöri az adatbázist - jelszavakat nem tárolunk, csak a hash-üket
   * Képekhez való hozzáférés, ha valaki feltöri az adatbázist - titkosítás (egy master kulccsal)
