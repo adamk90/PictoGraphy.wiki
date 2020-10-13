@@ -21,7 +21,7 @@
   * Jelszavakhoz hozzáférés, ha valaki feltöri az adatbázist - jelszavakat nem tárolunk, csak a hash-üket
   * Képekhez való hozzáférés, ha valaki feltöri az adatbázist - titkosítás (egy master kulccsal)
 * Szolgáltatás megtagadás
-  * DDoS támadás az egyes komponensek ellen - túl sok kérés egységnyi időn belül, azonos IP címről -> IP tiltása bizonyos ideig (implementáció???)
+  * DDoS támadás az egyes komponensek ellen - túl sok kérés egységnyi időn belül, azonos IP címről -> captcha, de a router beállításaival és a szerver konfigurálásával nem foglalkozunk
 * Jogosultsági szint emelése
   * Felhasználó adminisztrátori jogosultságokhoz jut - autorizációs komponens + session control + újabb adminisztrátort nem lehet létrehozni
 
