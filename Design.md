@@ -29,8 +29,8 @@
      * Megjegyzés írása
      * Megjegyzés törlése
 * Információ szivárgás
-  * Jelszavakhoz hozzáférés, ha valaki feltöri az adatbázist - jelszavakat nem tárolunk, csak a hash-üket
-  * Képekhez való hozzáférés, ha valaki feltöri az adatbázist - titkosítás (egy master kulccsal)
+  * Jelszavakhoz hozzáférés, ha valaki feltöri az adatbázist - jelszavakat nem tárolunk (csak hash + salt, salt kriptográfiailag biztonságos random szám generátorral előállítva és mentve az adatbázisba)
+  * Képekhez való hozzáférés, ha valaki feltöri az adatbázist - titkosítás (egy master kulccsal, pl AES használatával)
 * Szolgáltatás megtagadás
   * DDoS támadás az egyes komponensek ellen - túl sok kérés egységnyi időn belül, azonos IP címről -> captcha, de a router beállításaival és a szerver konfigurálásával nem foglalkozunk
 * Jogosultsági szint emelése
