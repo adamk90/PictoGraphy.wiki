@@ -2,6 +2,7 @@
 
 <figure><img src="images/User_use-case.png"><figcaption>Felhasználó use case</figcaption></figure>
 <figure><img src="images/Admin_use-case.png"><figcaption>Adminisztrátor use case</figcaption></figure>
+<figure><img src="images/Adatfolyam.png"><figcaption>Adatfolyam ábra</figcaption></figure>
 
 ## Threat modeling
 
