@@ -10,6 +10,9 @@
 
 * Megszemélyesítés
   * Egy felhasználó egy másik felhasználónak adja ki magát - jelszóra vonatkozó követelmények (legalább 8 karakter, tartalmazzon legalább egy kisbetűt, legalább egy nagybetűt, legalább egy számot és legalább egy speciális karaktert); session control
+     * Explicit kijelentkezik, akkor vége a session-nek
+     * Ha becsukja az oldalt, vége a session-nek, de ez nem triviális, ezért időlimitet adunk: ha 5 percig nem aktív, akkor kijelentkeztetjük
+     * Minden session új random session id-t kap
 * Hamisítás
   * Képfeltöltésnél (megjegyzésnél, letöltésnél, törlésnél...) a feltöltést a támadó elkapja és módosítva küldi tovább a szervernek - SSL kapcsolat
   * Regisztrációnál módosított adatok beküldése - SSL kapcsolat
