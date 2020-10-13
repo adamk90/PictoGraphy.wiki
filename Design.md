@@ -14,6 +14,7 @@
   * Képfeltöltésnél (megjegyzésnél, letöltésnél, törlésnél...) a feltöltést a támadó elkapja és módosítva küldi tovább a szervernek - SSL kapcsolat
   * Regisztrációnál módosított adatok beküldése - SSL kapcsolat
   * Adminisztrátor tevékenységét elkapják és módosítják - SSL kapcsolat
+  * Regisztrációnál lehetséges olyan e-mailt megadni, ami nem az övé - e-mail verifikáció ezt megoldaná, de ettől eltekintünk a megvalósítás során
 * Tevékenységek letagadása
   * Adminisztrátor indokolatlanul letöröl valakit - naplózás (read only)
   * "Nem én írtam azt a megjegyzést", "nem én töltöttem fel az a képet", "nem én töltöttem le"... - naplózás (IP cím)
