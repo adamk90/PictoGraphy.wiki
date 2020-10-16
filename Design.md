@@ -6,7 +6,7 @@
 <figure><img src="images/Adat módosítás-törlés.png"><figcaption>Adat módosítás-törlés</figcaption></figure>
 <figure><img src="images/CAFF feltöltés.png"><figcaption>CAFF feltöltés</figcaption></figure>
 <figure><img src="images/CAFF letöltés.png"><figcaption>CAFF letöltés</figcaption></figure>
-<figure><img src="images/CAFF törlés.png"><figcaption>CAFF törlés</figcaption></figure>
+<figure><img src="images/CAFF_torles.png"><figcaption>CAFF törlés</figcaption></figure>
 <figure><img src="images/CAFF keresése.png"><figcaption>CAFF keresése</figcaption></figure>
 <figure><img src="images/Login Admin-User.png"><figcaption>Login Admin-User</figcaption></figure>
 <figure><img src="images/Megjegyzés CAFF fájlhoz.png"><figcaption>Megjegyzés CAFF fájlhoz</figcaption></figure>
