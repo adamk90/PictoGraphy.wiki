@@ -3,13 +3,13 @@
 <figure><img src="images/User_use-case.png"><figcaption>Felhasználó use case</figcaption></figure>
 <figure><img src="images/Admin_use-case.png"><figcaption>Adminisztrátor use case</figcaption></figure>
 <figure><img src="images/Adatfolyam.png"><figcaption>Adatfolyam ábra</figcaption></figure>
-<figure><img src="images/Login_admin_user.png"><figcaption>Login Admin-User</figcaption></figure>
-<figure><img src="images/Adat_modositas_torles.png"><figcaption>Adat módosítás-törlés</figcaption></figure>
-<figure><img src="images/CAFF_feltoltes.png"><figcaption>CAFF feltöltés</figcaption></figure>
-<figure><img src="images/CAFF_letoltes.png"><figcaption>CAFF letöltés</figcaption></figure>
-<figure><img src="images/CAFF_torles.png"><figcaption>CAFF törlés</figcaption></figure>
-<figure><img src="images/CAFF_kereses.png"><figcaption>CAFF keresése</figcaption></figure>
-<figure><img src="images/Megjegyzes_CAFF_fajlhoz.png"><figcaption>Megjegyzés CAFF fájlhoz</figcaption></figure>
+<figure><img src="images/Login_admin_user.png"><figcaption>Bejelentkezés admin és user fiókkal</figcaption></figure>
+<figure><img src="images/Adat_modositas_torles.png"><figcaption>Adatok módosítása és törlése</figcaption></figure>
+<figure><img src="images/CAFF_feltoltes.png"><figcaption>CAFF fájl feltöltése</figcaption></figure>
+<figure><img src="images/CAFF_letoltes.png"><figcaption>CAFF fájl letöltése</figcaption></figure>
+<figure><img src="images/CAFF_torles.png"><figcaption>CAFF fájl törlése</figcaption></figure>
+<figure><img src="images/CAFF_kereses.png"><figcaption>CAFF fájl keresése</figcaption></figure>
+<figure><img src="images/Megjegyzes_CAFF_fajlhoz.png"><figcaption>Megjegyzés fűzése egy CAFF fájlhoz</figcaption></figure>
 
 ## Threat modeling
 
