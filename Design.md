@@ -1,30 +1,56 @@
 # Design (based on SDL)
 
+<figure><img src="images/User_use-case.png"><figcaption>Felhasználó use case</figcaption></figure>
+<figure><img src="images/Admin_use-case.png"><figcaption>Adminisztrátor use case</figcaption></figure>
+
+
+<figure><img src="images/Adatfolyam.png"><figcaption>Adatfolyam ábra</figcaption></figure>
+
+A kérések az interneten keresztül érkeznek a webszerver felé. Ez az első számú veszélyzóna, mivel itt a rendszer határán átmenő kérések érkeznek. Ezért, minden kérést, még a feldolgozás előtt authentikálni kell, hogy a kérő megfelelő jogosultsággal rendelkezik-e a kérés végrehajtására, a kérés tárgya létezik-e, stb.
+
+A kérések közül a legkomplexebb a CAFF fájl feltöltése, mivel ott egy összetett bemenetről van szó, ami korrupt lehet, ezért először teljes vizsgálat szükséges, hogy a feltölteni kívánt bájtsorozat megfelel-e a CAFF fájl specifikációjának. Amennyiben megfelel, előnézetet kell generálni hozzá, ami megjeleníthető lesz a webes interfészen. Mindezek után, az előnézettel együtt le kell tárolni a CAFF adatbázisban.
+
+Az adatbázis-kérések között is határvonal húzódik, bár a terveink szerint az adatbázis a rendszer része lesz, viszont az adatbázis kéréseket, mivel felhasználói inputok is szereplnek bennük, mindenképpen ellenőrizni kell. Ezért ezt is kritikus résznek ítéltük meg.
+
+<figure><img src="images/Login_admin_user.png"><figcaption>Bejelentkezés admin és user fiókkal</figcaption></figure>
+<figure><img src="images/Adat_modositas_torles.png"><figcaption>Adatok módosítása és törlése</figcaption></figure>
+<figure><img src="images/CAFF_feltoltes.png"><figcaption>CAFF fájl feltöltése</figcaption></figure>
+<figure><img src="images/CAFF_letoltes.png"><figcaption>CAFF fájl letöltése</figcaption></figure>
+<figure><img src="images/CAFF_torles.png"><figcaption>CAFF fájl törlése</figcaption></figure>
+<figure><img src="images/CAFF_kereses.png"><figcaption>CAFF fájl keresése</figcaption></figure>
+<figure><img src="images/Megjegyzes_CAFF_fajlhoz.png"><figcaption>Megjegyzés fűzése egy CAFF fájlhoz</figcaption></figure>
+
 ## Threat modeling
 
 ### Lehetséges támadások:
 
 * Megszemélyesítés
-  * Egy felhasználó egy másik felhasználónak adja ki magát - jelszóra vonatkozó követelmények; session control
+  * Egy felhasználó egy másik felhasználónak adja ki magát - jelszóra vonatkozó követelmények (legalább 8 karakter, tartalmazzon legalább egy kisbetűt, legalább egy nagybetűt, legalább egy számot és legalább egy speciális karaktert); session control
+     * Explicit kijelentkezik, akkor vége a session-nek
+     * Ha becsukja az oldalt, vége a session-nek, de ez nem triviális, ezért időlimitet adunk: ha 5 percig nem aktív, akkor kijelentkeztetjük
+     * Minden session új random session id-t kap
 * Hamisítás
   * Képfeltöltésnél (megjegyzésnél, letöltésnél, törlésnél...) a feltöltést a támadó elkapja és módosítva küldi tovább a szervernek - SSL kapcsolat
   * Regisztrációnál módosított adatok beküldése - SSL kapcsolat
   * Adminisztrátor tevékenységét elkapják és módosítják - SSL kapcsolat
+  * Regisztrációnál lehetséges olyan e-mailt megadni, ami nem az övé - e-mail verifikáció ezt megoldaná, de ettől eltekintünk a megvalósítás során
 * Tevékenységek letagadása
   * Adminisztrátor indokolatlanul letöröl valakit - naplózás (read only)
-  * "Nem én írtam azt a megjegyzést", "nem én töltöttem fel az a képet", "nem én töltöttem le"... - naplózás (IP cím)
+  * "Nem én írtam azt a megjegyzést", "nem én töltöttem fel az a képet", "nem én töltöttem le"... - naplózás (időbélyeg, IP cím, tevékenység); naplózott tevékenységek:
+     * Regisztráció
+     * Bejelentkezés
+     * Tranzakció
+     * CAFF letöltés
+     * CAFF feltöltés
+     * CAFF törlés
+     * Felhasználó törlés
+     * Felhasználó adat módosítás/törlés
+     * Megjegyzés írása
+     * Megjegyzés törlése
 * Információ szivárgás
-  * Jelszavakhoz hozzáférés, ha valaki feltöri az adatbázist - jelszavakat nem tárolunk, csak a hash-üket
-  * Képekhez való hozzáférés, ha valaki feltöri az adatbázist - titkosítás (egy master kulccsal)
+  * Jelszavakhoz hozzáférés, ha valaki feltöri az adatbázist - jelszavakat nem tárolunk (csak hash + salt, salt kriptográfiailag biztonságos random szám generátorral előállítva és mentve az adatbázisba)
+  * Képekhez való hozzáférés, ha valaki feltöri az adatbázist - titkosítás (egy master kulccsal, pl AES használatával)
 * Szolgáltatás megtagadás
-  * DDoS támadás az egyes komponensek ellen - túl sok kérés egységnyi időn belül, azonos IP címről -> IP tiltása bizonyos ideig (implementáció???)
+  * DDoS támadás az egyes komponensek ellen - túl sok kérés egységnyi időn belül, azonos IP címről -> captcha, de a router beállításaival és a szerver konfigurálásával nem foglalkozunk
 * Jogosultsági szint emelése
-  * Felhasználó adminisztrátori jogosultságokhoz jut - autorizációs komponens + session control + újabb adminisztrátort nem lehet létrehozni
-
-### Amik még kellenek:
-* Use case diagramok - Zsolti - 2020.10.11.
-* Adatfolyam ábra - Ádám - 2020.10.11.
-* Komponens diagram - TBD
-* Szekvencia diagram - TBD
-
-**Következő meeting: legkésőbb 2020.10.13. 20:00**
+  * Felhasználó adminisztrátori jogosultságokhoz jut - authorizáció minden kérés előtt + session control (lásd feljebb) + újabb adminisztrátort nem lehet létrehozni
