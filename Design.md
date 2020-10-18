@@ -26,8 +26,7 @@ A továbbiakban mind a felhasználót, mind az adminisztrátort bejelentkezettne
 
 ## Architektúra tervek
 
-<figure><img src="images/komponens_d.png"><figcaption>Komponens diagram</figcaption></figure>
-
+<figure><img src="images/komponens_d.png"><figcaption>Komponens diagram</figcaption></figure><br/>
 
 Az interface-ek leírása:
 * **Felhasználói fiók létrehozása:** ezen az interface-n hozunk létre felhasználói fiókokat, amelyek segítségével a felhasználó késobb be tud jelentkezni a webáruházba.
