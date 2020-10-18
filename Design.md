@@ -27,16 +27,8 @@ A továbbiakban mind a felhasználót, mind az adminisztrátort bejelentkezettne
 ## Architektúra tervek
 
 Az architektúra terv leírása:
-     * Regisztráció
-     * Bejelentkezés
-     * Tranzakció
-     * CAFF letöltés
-     * CAFF feltöltés
-     * CAFF törlés
-     * Felhasználó törlés
-     * Felhasználó adat módosítás/törlés
-     * Megjegyzés írása
-     * Megjegyzés törlése
+* Regisztráció: blabla
+* Bejelentkezés:
 
 
 ## Threat modeling
