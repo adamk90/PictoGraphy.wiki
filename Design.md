@@ -26,12 +26,12 @@ A továbbiakban mind a felhasználót, mind az adminisztrátort bejelentkezettne
 
 ## Architektúra tervek
 
-Az architektúra terv leírása:
-* Felhasználói fiók létrehozása:
-* Bejelentkezés: blabla
-* Felhasználói adatok módosítása:
-* Felhasználói fiók törlése:
-* Kijelentkezés:
+Az interface-ek leírása:
+* Felhasználói fiók létrehozása: ezen az interface-n hozunk létre felhasználói fiókokat, amelyek segítségével a felhasználó késobb be tud jelentkezni a webáruházba.
+* Bejelentkezés: itt tud a felhasználónév és jelszó megadása után bejelentkezni a webáruházba a felhasználó, ezek megadása után a rendszer ellenőrzi, hogy jogosult-e a felhasználó a belépésre.
+* Felhasználói adatok módosítása: ezen keresztül lehet változtatni a felhasználói adatokat.
+* Felhasználói fiók törlése: ezen az interface-n keresztül lehet egy felhasználói fiókot annak minden adatával együtt törölni, a rendszer integritása érdekében (mivel van aki az adott felhasználó képeit megvásárolta) az általa feltöltött képek megmaradnak.
+* Kijelentkezés: a bejelentkezett felhasználó ezen az interface-n keresztül tud kijelentkezni a rendszerből.
 * CAFF állomány feltöltése:
 * CAFF állomány keresése:
 * CAFF állomány törlése:
@@ -39,6 +39,14 @@ Az architektúra terv leírása:
 * CAFF állományok listázása:
 * megjegyzés írása CAFF állományokhoz:
 * CAFF megjegyzés törlése:
+
+A komponensek leírása:
+* Felhasználó menedzsment:
+* CAFF állomány menedzsment:
+* CAFF Parser:
+* Felhasználói adatbázis:
+* Naplózás:
+* CAFF adatbázis:
 
 
 ## Threat modeling
