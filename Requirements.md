@@ -33,6 +33,3 @@ CAFF állományok feldolgozását több szempont miatt (teljesítmény, biztons�
   * Megjegyzést bármelyik felhasználó vagy adminisztrátor írhat bármelyik képhez 
 * Auditálás
   * A felhasználók és az adminisztrátorok tevékenységét naplózni kell.
-
-## Kérdések
-* Adminisztrátor milyen adatokat tud törölni, módosítani?
