@@ -27,8 +27,18 @@ A továbbiakban mind a felhasználót, mind az adminisztrátort bejelentkezettne
 ## Architektúra tervek
 
 Az architektúra terv leírása:
-* Regisztráció: blabla
-* Bejelentkezés:
+* Felhasználói fiók létrehozása:
+* Bejelentkezés: blabla
+* Felhasználói adatok módosítása:
+* Felhasználói fiók törlése:
+* Kijelentkezés:
+* CAFF állomány feltöltése:
+* CAFF állomány keresése:
+* CAFF állomány törlése:
+* CAFF állomány vásárlása:
+* CAFF állományok listázása:
+* megjegyzés írása CAFF állományokhoz:
+* CAFF megjegyzés törlése:
 
 
 ## Threat modeling
