@@ -12,6 +12,9 @@
 
 Továbbiakban *felhasználó* alatt a felhasználói jogosultságokkal rendelkező felhasználót, *adminisztrátor* alatt az adminisztrátori jogosultságokkal rendelkező felhasználót értjük.
 
+## Felhasznált technológiák
+CAFF állományok feldolgozását több szempont miatt (teljesítmény, biztonság és memóriakezelés) C++ nyelven implementáljuk. Az adatbázis MySql adatbázis-kezelő rendszerrel lesz megvalósítva, mivel ez a jól ismert SQL nyelvet és relációs sémát használ. A backend NodeJS segítségével lesz megvalósítva, a kliens oldal pedig egy webes megoldás lesz, Bootstrap használatával.   
+
 
 ## Biztonsági követelmények és célok
 * Bizalmasság
