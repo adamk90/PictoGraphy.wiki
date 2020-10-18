@@ -24,6 +24,21 @@ A továbbiakban mind a felhasználót, mind az adminisztrátort bejelentkezettne
 <figure><img src="images/CAFF_kereses.png"><figcaption>CAFF fájl keresése</figcaption></figure>
 <figure><img src="images/Megjegyzes_CAFF_fajlhoz.png"><figcaption>Megjegyzés fűzése egy CAFF fájlhoz</figcaption></figure>
 
+## Architektúra tervek
+
+Az architektúra terv leírása:
+     * Regisztráció
+     * Bejelentkezés
+     * Tranzakció
+     * CAFF letöltés
+     * CAFF feltöltés
+     * CAFF törlés
+     * Felhasználó törlés
+     * Felhasználó adat módosítás/törlés
+     * Megjegyzés írása
+     * Megjegyzés törlése
+
+
 ## Threat modeling
 
 ### Lehetséges támadások:
