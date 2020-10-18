@@ -14,6 +14,7 @@ A kérések közül a legkomplexebb a CAFF fájl feltöltése, mivel ott egy ös
 Az adatbázis-kérések között is határvonal húzódik, bár a terveink szerint az adatbázis a rendszer része lesz, viszont az adatbázis kéréseket, mivel felhasználói inputok is szereplnek bennük, mindenképpen ellenőrizni kell. Ezért ezt is kritikus résznek ítéltük meg.
 
 <figure><img src="images/Login_admin_user.png"><figcaption>Bejelentkezés admin és user fiókkal</figcaption></figure>
+A továbbiakban mind a felhasználót, mind az adminisztrátort bejelentkezettnek tekintjük, így a fenti szekvenciát nem másoltuk be az összes többi szekvencia elejére.
 <figure><img src="images/Adat_modositas_torles.png"><figcaption>Adatok módosítása és törlése</figcaption></figure>
 <figure><img src="images/CAFF_feltoltes.png"><figcaption>CAFF fájl feltöltése</figcaption></figure>
 <figure><img src="images/CAFF_letoltes.png"><figcaption>CAFF fájl letöltése</figcaption></figure>
