@@ -8,7 +8,7 @@ A tesztjeink az általunk megírt kódra fognak vonatkozni, a használt kriptogr
 * Minden megírt kódot 2 olyan csapattag is ellenőriz, akik nem vettek részt a megírásában (az egyes részek külön branchek-ben, pull request-ben két review-er elfogadása szükséges).
 * A kritikus részek átfogó tesztelése (lásd lejjebb).
 * Funkcionális tesztek a webes interfészre vonatkozóan.
-* A NodeJs statikus vizsgálathoz nodejsscan-t fogjuk használni.
+* A NodeJS statikus vizsgálathoz nodejsscan-t fogjuk használni.
 
 ## CAFF parser
 * Unit tesztek - minden függvényt ellenőrizni, 100% code coverage a mi általunk megírt kódra (3rd party-k mockolva)
