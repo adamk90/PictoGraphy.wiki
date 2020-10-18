@@ -31,7 +31,7 @@ Az interface-ek leírása:
 * **Bejelentkezés:** itt tud a felhasználónév és jelszó megadása után bejelentkezni a webáruházba a felhasználó, ezek megadása után a rendszer ellenőrzi, hogy jogosult-e a felhasználó a belépésre.
 * **Felhasználói adatok módosítása:** ezen keresztül lehet változtatni a felhasználói adatokat.
 * **Felhasználói fiók törlése:** ezen az interface-n keresztül lehet egy felhasználói fiókot annak minden adatával együtt törölni, a rendszer integritása érdekében (mivel van aki az adott felhasználó képeit megvásárolta) az általa feltöltött képek megmaradnak.
-* **Kijelentkezés: a bejelentkezett felhasználó ezen az interface-n keresztül tud kijelentkezni a rendszerből.
+* **Kijelentkezés:** a bejelentkezett felhasználó ezen az interface-n keresztül tud kijelentkezni a rendszerből.
 * **CAFF állomány feltöltése:** a felhasználó vagy az adminisztrátor ezen az interface-n keresztül tud CAFF állományokat feltöltetni. A feltöltendő állományokat minden esetben a Caff Parser ellenőrzi.
 * **CAFF állomány keresése:** ezen keresztül lehet egy konkrét CAFF állományt név szerint keresni.
 * **CAFF állomány törlése:** a felhasználó (amennyiben ő töltötte fel) vagy az adminisztrátor törölhet a rendszerből a kiválasztott CAFF állományt.
