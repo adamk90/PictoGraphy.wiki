@@ -40,10 +40,10 @@ CAFF állományok feldolgozását több szempont miatt (teljesítmény, biztons�
 
 A követelmények értelmezését követően két use case-t tudunk megkülönböztetni a rendszerben. Az első, amikor egy sima felhasználó lehetséges tevékenységeit vesszük szemügyre. A második esetben pedig egy adminisztrátor tevékenyégeit vizsgáljuk. Úgy véljük, hogy az adminisztrátor igazából egy többletfunkciókkal rendelkező felhasználó, így közel azonos lehetőségei vannak. Lényegi eltérés, hogy adminisztrátor felhasználót nyilván nem lehet regisztrálni, és az adminisztrátor tud adatokat módosítani, törölni, valamint hogy "mezei" felhasználó csak a saját képét törölheti, másét nem. Ezen funkcióktól eltekintve a két use case lényegében megegyezik, hisz szemléletünk szerint az adminisztrátor ugyanúgy véleményezhet képeket, és feltölthet saját képeket, vagy akár másokét letöltheti (mint ahogy ez a valóságban is nagy fórumokon szokás). Mindezek alapján a két elkészült use case-ünk az alábbiak szerint néz ki:
 <figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/User_use-case.png"><figcaption>Felhasználó use case</figcaption></figure>
-<figure><img src="images/Admin_use-case.png"><figcaption>Adminisztrátor use case</figcaption></figure>
+<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/Admin_use-case.png"><figcaption>Adminisztrátor use case</figcaption></figure>
 
 
-<figure><img src="images/Adatfolyam.png"><figcaption>Adatfolyam ábra</figcaption></figure>
+<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/Adatfolyam.png"><figcaption>Adatfolyam ábra</figcaption></figure>
 
 A kérések az interneten keresztül érkeznek a webszerver felé. Ez az első számú veszélyzóna, mivel itt a rendszer határán átmenő kérések érkeznek. Ezért, minden kérést, még a feldolgozás előtt authentikálni kell, hogy a kérő megfelelő jogosultsággal rendelkezik-e a kérés végrehajtására, a kérés tárgya létezik-e, stb.
 
@@ -51,20 +51,20 @@ A kérések közül a legkomplexebb a CAFF fájl feltöltése, mivel ott egy ös
 
 Az adatbázis-kérések között is határvonal húzódik, bár a terveink szerint az adatbázis a rendszer része lesz, viszont az adatbázis kéréseket, mivel felhasználói inputok is szereplnek bennük, mindenképpen ellenőrizni kell. Ezért ezt is kritikus résznek ítéltük meg.
 
-<figure><img src="images/Login_admin_user.png"><figcaption>Bejelentkezés admin és user fiókkal</figcaption></figure>
+<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/Login_admin_user.png"><figcaption>Bejelentkezés admin és user fiókkal</figcaption></figure>
 
 A továbbiakban mind a felhasználót, mind az adminisztrátort bejelentkezettnek tekintjük, így a fenti szekvenciát nem másoltuk be az összes többi szekvencia elejére.
 
-<figure><img src="images/Adat_modositas_torles.png"><figcaption>Adatok módosítása és törlése</figcaption></figure>
-<figure><img src="images/CAFF_feltoltes.png"><figcaption>CAFF fájl feltöltése</figcaption></figure>
-<figure><img src="images/CAFF_letoltes.png"><figcaption>CAFF fájl letöltése</figcaption></figure>
-<figure><img src="images/CAFF_torles.png"><figcaption>CAFF fájl törlése</figcaption></figure>
-<figure><img src="images/CAFF_kereses.png"><figcaption>CAFF fájl keresése</figcaption></figure>
-<figure><img src="images/Megjegyzes_CAFF_fajlhoz.png"><figcaption>Megjegyzés fűzése egy CAFF fájlhoz</figcaption></figure>
+<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/Adat_modositas_torles.png"><figcaption>Adatok módosítása és törlése</figcaption></figure>
+<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/CAFF_feltoltes.png"><figcaption>CAFF fájl feltöltése</figcaption></figure>
+<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/CAFF_letoltes.png"><figcaption>CAFF fájl letöltése</figcaption></figure>
+<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/CAFF_torles.png"><figcaption>CAFF fájl törlése</figcaption></figure>
+<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/CAFF_kereses.png"><figcaption>CAFF fájl keresése</figcaption></figure>
+<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/Megjegyzes_CAFF_fajlhoz.png"><figcaption>Megjegyzés fűzése egy CAFF fájlhoz</figcaption></figure>
 
 ## Architektúra tervek
 Komponens diagram:
-<figure><img src="images/komponens_d.png"><figcaption></figure>
+<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/komponens_d.png"><figcaption></figure>
 
 Az interface-ek leírása:
 * **Felhasználói fiók létrehozása:** ezen az interface-n hozunk létre felhasználói fiókokat, amelyek segítségével a felhasználó késobb be tud jelentkezni a webáruházba.
