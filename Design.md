@@ -25,8 +25,8 @@ A továbbiakban mind a felhasználót, mind az adminisztrátort bejelentkezettne
 <figure><img src="images/Megjegyzes_CAFF_fajlhoz.png"><figcaption>Megjegyzés fűzése egy CAFF fájlhoz</figcaption></figure>
 
 ## Architektúra tervek
-
-<figure><img src="images/komponens_d.png"><figcaption>Komponens diagram</figcaption></figure><br/>
+Komponens diagram:
+<figure><img src="images/komponens_d.png"><figcaption></figure>
 
 Az interface-ek leírása:
 * **Felhasználói fiók létrehozása:** ezen az interface-n hozunk létre felhasználói fiókokat, amelyek segítségével a felhasználó késobb be tud jelentkezni a webáruházba.
