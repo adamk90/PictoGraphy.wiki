@@ -39,7 +39,7 @@ CAFF állományok feldolgozását több szempont miatt (teljesítmény, biztons�
 # Design (based on SDL)
 
 A követelmények értelmezését követően két use case-t tudunk megkülönböztetni a rendszerben. Az első, amikor egy sima felhasználó lehetséges tevékenységeit vesszük szemügyre. A második esetben pedig egy adminisztrátor tevékenyégeit vizsgáljuk. Úgy véljük, hogy az adminisztrátor igazából egy többletfunkciókkal rendelkező felhasználó, így közel azonos lehetőségei vannak. Lényegi eltérés, hogy adminisztrátor felhasználót nyilván nem lehet regisztrálni, és az adminisztrátor tud adatokat módosítani, törölni, valamint hogy "mezei" felhasználó csak a saját képét törölheti, másét nem. Ezen funkcióktól eltekintve a két use case lényegében megegyezik, hisz szemléletünk szerint az adminisztrátor ugyanúgy véleményezhet képeket, és feltölthet saját képeket, vagy akár másokét letöltheti (mint ahogy ez a valóságban is nagy fórumokon szokás). Mindezek alapján a két elkészült use case-ünk az alábbiak szerint néz ki:
-<figure><img src="images/User_use-case.png"><figcaption>Felhasználó use case</figcaption></figure>
+<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/User_use-case.png"><figcaption>Felhasználó use case</figcaption></figure>
 <figure><img src="images/Admin_use-case.png"><figcaption>Adminisztrátor use case</figcaption></figure>
 
 
