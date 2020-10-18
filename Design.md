@@ -35,10 +35,10 @@ Az interface-ek leírása:
 * **CAFF állomány feltöltése:** a felhasználó vagy az adminisztrátor ezen az interface-n keresztül tud CAFF állományokat feltöltetni. A feltöltendő állományokat minden esetben a Caff Parser ellenőrzi.
 * **CAFF állomány keresése:** ezen keresztül lehet egy konkrét CAFF állományt név szerint keresni.
 * **CAFF állomány törlése:** a felhasználó (amennyiben ő töltötte fel) vagy az adminisztrátor törölhet a rendszerből a kiválasztott CAFF állományt.
-* **CAFF állomány vásárlása:** ezen az interface-n keresztül lehet CAFF állományt vásárolni.
+* **CAFF állomány letöltése:** ezen az interface-n keresztül lehet CAFF állományt vásárolni, és letölteni.
 * **CAFF állományok listázása:** ezen keresztül érhetik el és böngészhetik a felhasználók a CAFF állományok előnézeti képeit.
 * **megjegyzés írása CAFF állományokhoz:** a kiválasztott CAFF állományhoz a felhasználó és az adminisztrátor megjegyzéseket írhat.
-* **CAFF megjegyzés törlése:** a CAFF állományhoz írt bármelyik megjegyzést az admin törölheti, továbbá az adott felhasználó csak az általa írott megjegyzést törölheti ki.
+* **CAFF állományhoz írt megjegyzés törlése:** a CAFF állományhoz írt bármelyik megjegyzést csak az admin törölheti.
 
 A komponensek leírása:
 * **Felhasználó menedzsment:** a felhasználói adatbázist kezeli.
