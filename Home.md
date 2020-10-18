@@ -36,6 +36,41 @@ CAFF állományok feldolgozását több szempont miatt (teljesítmény, biztons�
 * Auditálás
   * A felhasználók és az adminisztrátorok tevékenységét naplózni kell.
 
+## Threat modeling
+
+### Lehetséges támadások:
+
+* Megszemélyesítés
+  * Egy felhasználó egy másik felhasználónak adja ki magát - jelszóra vonatkozó követelmények (legalább 8 karakter, tartalmazzon legalább egy kisbetűt, legalább egy nagybetűt, legalább egy számot és legalább egy speciális karaktert); session control
+     * Explicit kijelentkezik, akkor vége a session-nek
+     * Ha becsukja az oldalt, vége a session-nek, de ez nem triviális, ezért időlimitet adunk: ha 5 percig nem aktív, akkor kijelentkeztetjük
+     * Minden session új random session id-t kap
+* Hamisítás
+  * Képfeltöltésnél (megjegyzésnél, letöltésnél, törlésnél...) a feltöltést a támadó elkapja és módosítva küldi tovább a szervernek - SSL kapcsolat
+  * Regisztrációnál módosított adatok beküldése - SSL kapcsolat
+  * Adminisztrátor tevékenységét elkapják és módosítják - SSL kapcsolat
+  * Regisztrációnál lehetséges olyan e-mailt megadni, ami nem az övé - e-mail verifikáció ezt megoldaná, de ettől eltekintünk a megvalósítás során
+* Tevékenységek letagadása
+  * Adminisztrátor indokolatlanul letöröl valakit - naplózás (read only)
+  * "Nem én írtam azt a megjegyzést", "nem én töltöttem fel az a képet", "nem én töltöttem le"... - naplózás (időbélyeg, IP cím, tevékenység); naplózott tevékenységek:
+     * Regisztráció
+     * Bejelentkezés
+     * Tranzakció
+     * CAFF letöltés
+     * CAFF feltöltés
+     * CAFF törlés
+     * Felhasználó törlés
+     * Felhasználó adat módosítás/törlés
+     * Megjegyzés írása
+     * Megjegyzés törlése
+* Információ szivárgás
+  * Jelszavakhoz hozzáférés, ha valaki feltöri az adatbázist - jelszavakat nem tárolunk (csak hash + salt, salt kriptográfiailag biztonságos random szám generátorral előállítva és mentve az adatbázisba)
+  * Képekhez való hozzáférés, ha valaki feltöri az adatbázist - titkosítás (egy master kulccsal, pl AES használatával)
+* Szolgáltatás megtagadás
+  * DDoS támadás az egyes komponensek ellen - túl sok kérés egységnyi időn belül, azonos IP címről -> captcha, de a router beállításaival és a szerver konfigurálásával nem foglalkozunk
+* Jogosultsági szint emelése
+  * Felhasználó adminisztrátori jogosultságokhoz jut - authorizáció minden kérés előtt + session control (lásd feljebb) + újabb adminisztrátort nem lehet létrehozni
+
 # Design (based on SDL)
 
 A követelmények értelmezését követően két use case-t tudunk megkülönböztetni a rendszerben. Az első, amikor egy sima felhasználó lehetséges tevékenységeit vesszük szemügyre. A második esetben pedig egy adminisztrátor tevékenyégeit vizsgáljuk. Úgy véljük, hogy az adminisztrátor igazából egy többletfunkciókkal rendelkező felhasználó, így közel azonos lehetőségei vannak. Lényegi eltérés, hogy adminisztrátor felhasználót nyilván nem lehet regisztrálni, és az adminisztrátor tud adatokat módosítani, törölni, valamint hogy "mezei" felhasználó csak a saját képét törölheti, másét nem. Ezen funkcióktól eltekintve a két use case lényegében megegyezik, hisz szemléletünk szerint az adminisztrátor ugyanúgy véleményezhet képeket, és feltölthet saját képeket, vagy akár másokét letöltheti (mint ahogy ez a valóságban is nagy fórumokon szokás). Mindezek alapján a két elkészült use case-ünk az alábbiak szerint néz ki:
@@ -87,42 +122,6 @@ A komponensek leírása:
 * **CAFF Parser:** feltöltéskor a CAFF állományokat dolgozza fel, validálja őket, kiszedi a META adatokat, előnézeti képet generál.  
 * **Naplózás:** egy központi naplózást valósít meg, amelybe a rendszerben történt eseményeket menti.
 * **CAFF adatbázis:** a rendszerben megtalálható CAFF állományokat tárolja.
-
-
-## Threat modeling
-
-### Lehetséges támadások:
-
-* Megszemélyesítés
-  * Egy felhasználó egy másik felhasználónak adja ki magát - jelszóra vonatkozó követelmények (legalább 8 karakter, tartalmazzon legalább egy kisbetűt, legalább egy nagybetűt, legalább egy számot és legalább egy speciális karaktert); session control
-     * Explicit kijelentkezik, akkor vége a session-nek
-     * Ha becsukja az oldalt, vége a session-nek, de ez nem triviális, ezért időlimitet adunk: ha 5 percig nem aktív, akkor kijelentkeztetjük
-     * Minden session új random session id-t kap
-* Hamisítás
-  * Képfeltöltésnél (megjegyzésnél, letöltésnél, törlésnél...) a feltöltést a támadó elkapja és módosítva küldi tovább a szervernek - SSL kapcsolat
-  * Regisztrációnál módosított adatok beküldése - SSL kapcsolat
-  * Adminisztrátor tevékenységét elkapják és módosítják - SSL kapcsolat
-  * Regisztrációnál lehetséges olyan e-mailt megadni, ami nem az övé - e-mail verifikáció ezt megoldaná, de ettől eltekintünk a megvalósítás során
-* Tevékenységek letagadása
-  * Adminisztrátor indokolatlanul letöröl valakit - naplózás (read only)
-  * "Nem én írtam azt a megjegyzést", "nem én töltöttem fel az a képet", "nem én töltöttem le"... - naplózás (időbélyeg, IP cím, tevékenység); naplózott tevékenységek:
-     * Regisztráció
-     * Bejelentkezés
-     * Tranzakció
-     * CAFF letöltés
-     * CAFF feltöltés
-     * CAFF törlés
-     * Felhasználó törlés
-     * Felhasználó adat módosítás/törlés
-     * Megjegyzés írása
-     * Megjegyzés törlése
-* Információ szivárgás
-  * Jelszavakhoz hozzáférés, ha valaki feltöri az adatbázist - jelszavakat nem tárolunk (csak hash + salt, salt kriptográfiailag biztonságos random szám generátorral előállítva és mentve az adatbázisba)
-  * Képekhez való hozzáférés, ha valaki feltöri az adatbázist - titkosítás (egy master kulccsal, pl AES használatával)
-* Szolgáltatás megtagadás
-  * DDoS támadás az egyes komponensek ellen - túl sok kérés egységnyi időn belül, azonos IP címről -> captcha, de a router beállításaival és a szerver konfigurálásával nem foglalkozunk
-* Jogosultsági szint emelése
-  * Felhasználó adminisztrátori jogosultságokhoz jut - authorizáció minden kérés előtt + session control (lásd feljebb) + újabb adminisztrátort nem lehet létrehozni
 
 # Testing plan of the application
 
