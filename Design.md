@@ -32,21 +32,21 @@ Az interface-ek leírása:
 * **Felhasználói adatok módosítása:** ezen keresztül lehet változtatni a felhasználói adatokat.
 * **Felhasználói fiók törlése:** ezen az interface-n keresztül lehet egy felhasználói fiókot annak minden adatával együtt törölni, a rendszer integritása érdekében (mivel van aki az adott felhasználó képeit megvásárolta) az általa feltöltött képek megmaradnak.
 * **Kijelentkezés: a bejelentkezett felhasználó ezen az interface-n keresztül tud kijelentkezni a rendszerből.
-* **CAFF állomány feltöltése:**
-* **CAFF állomány keresése:**
-* **CAFF állomány törlése:**
-* **CAFF állomány vásárlása:**
-* **CAFF állományok listázása:**
-* **megjegyzés írása CAFF állományokhoz:**
-* **CAFF megjegyzés törlése:**
+* **CAFF állomány feltöltése:** a felhasználó vagy az adminisztrátor ezen az interface-n keresztül tud CAFF állományokat feltöltetni. A feltöltendő állományokat minden esetben a Caff Parser ellenőrzi.
+* **CAFF állomány keresése:** ezen keresztül lehet egy konkrét CAFF állományt név szerint keresni.
+* **CAFF állomány törlése:** a felhasználó (amennyiben ő töltötte fel) vagy az adminisztrátor törölhet a rendszerből a kiválasztott CAFF állományt.
+* **CAFF állomány vásárlása:** ezen az interface-n keresztül lehet CAFF állományt vásárolni.
+* **CAFF állományok listázása:** ezen keresztül érhetik el és böngészhetik a felhasználók a CAFF állományok előnézeti képeit.
+* **megjegyzés írása CAFF állományokhoz:** a kiválasztott CAFF állományhoz a felhasználó és az adminisztrátor megjegyzéseket írhat.
+* **CAFF megjegyzés törlése:** a CAFF állományhoz írt bármelyik megjegyzést az admin törölheti, továbbá az adott felhasználó csak az általa írott megjegyzést törölheti ki.
 
 A komponensek leírása:
-* Felhasználó menedzsment:
-* CAFF állomány menedzsment:
-* CAFF Parser:
-* Felhasználói adatbázis:
-* Naplózás:
-* CAFF adatbázis:
+* **Felhasználó menedzsment:** a felhasználói adatbázist kezeli.
+* **Felhasználói adatbázis:** a regisztrált felhasználók és adminok adatait tárolja.
+* **CAFF állomány menedzsment:** az összes CAFF állománnyal kapcsolatos műveletet (beleéertve a CAFF állomány validálását és feldolgozását a CAFF Parser segítségével) hajtja végre.
+* **CAFF Parser:** feltöltéskor a CAFF állományokat dolgozza fel, validálja őket, kiszedi a META adatokat, előnézeti képet generál.  
+* **Naplózás:** egy központi naplózást valósít meg, amelybe a rendszerben történt eseményeket menti.
+* **CAFF adatbázis:** a rendszerben megtalálható CAFF állományokat tárolja.
 
 
 ## Threat modeling
