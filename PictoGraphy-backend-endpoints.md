@@ -2,6 +2,8 @@
 
 For testing purposes, an **admin** user is always added with fix password **P!ct0Gr4phy**. It can be used to check admin privileges.
 
+Note: all example curl calls use **--insecure** option, because the SSL certificate is self-signed currently. This could be omitted if 3rd party signed certificate is in use.
+
 ## Registration
 
 Purpose: registers the user.
@@ -468,6 +470,51 @@ curl --location --request GET 'https://localhost:3000/api/caff/5fc235a2639b4f25e
             }
         ]
     }
+}
+```
+
+## Buy caff
+
+Purpose: buy a caff.
+
+### Endpoint: GET /api/caff/%caffid%/buy
+
+### Payload
+
+None.
+
+Request requirements:
+* JWT should be valid
+* JWT should contain username that exists in the database
+
+Note: if caff is already bought by the user, then it will successfully return the previous transaction's id.
+
+### Response
+
+Successful response: 200 OK
+Successful response body:
+
+```
+{ 
+   'transactionId': '...' //<- ObjectId
+}
+```
+
+Unsuccessful response: 400 BAD
+
+### Example valid curl call
+
+```
+curl --location --request GET 'https://localhost:3000/api/caff/5fc235a2639b4f25ea0d32fb/buy' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3QiLCJpc0FkbWluIjpmYWxzZSwiaWF0IjoxNjA2NTY0NjQ5LCJleHAiOjE2MDY1NjcwNDl9.5KDnWJkptpndoNxIl3P1Hw8cdGr1yRzpr5qPc7k7tI4' \
+--insecure
+```
+
+### Example valid response
+
+```
+{
+    "transactionId": "5fc23d80639b4f25ea0d32fe"
 }
 ```
 
