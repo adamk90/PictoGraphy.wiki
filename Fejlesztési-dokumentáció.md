@@ -1,0 +1,53 @@
+A fejlesztési dokumentációt a rendszer mélyéről kezdjük el bemutatni. Az adatbázis ismereteire építve áttérünk a backend működésére, és végül a webes frontend fog következni. Az egyes egységeken belül a top-down elvet követjük az ismeretek átadásához.
+
+# Adatbázis
+Adatbázisnak MongoDB-t használtunk annak egyszerűsége és könnyű implementációja miatt.
+5 adatbázis táblát definiáltunk, ezekre később kitérünk. A táblákat a lehető legegyszerűbbre terveztük a redundancia elkerülése és a fejlesztési bonyolultság elkerülése végett.
+
+## Adatbázis táblák
+### Felhasználók (user.js)
+Ebben a táblában menedzseljük a **Userek** összes releváns adatát.
+Az egyedi Sting típusú **Nevén** és **Email címén** kívül ide tartozik még **jelszó**, és az hogy az adott felhasználó **Admin-e**. A **jelszavakat** sózzuk és hasheljük, majd az így kapott értéket a következő módon tároljuk String-ként: Hash(Password & salt) + salt. A jelszó követelményekre a későbbiekben térünk ki. Az Adminok megkülönböztetésére egy Boolean változót tartunk fenn. 
+Az Admin előre kézzel beégetett Usert jelent, tehát új User nem tud Adminként regisztrálni.
+
+### Kommentek (comment.js)
+Ebben a táblában definiáltuk a **kommentek** szerkezetét.
+A komment **tartalmát** természetesen Stringként értelmezzük. Tároljuk továbbá a **tulajdonosát** User-ként, és **Dátumát** is Date-ként. Egyszerűség kedvéért, minimális redundancia árán, tároljuk mellé a **User nevét** is, hogy ne kelljen 2 táblából összeszedni a szükséges infókat. Inkább legyen egy helyen a szükséges infó, minden kérés szempontjából.
+
+### CAFF (caff.js)
+Ebben a táblában definiáltuk a **CAFF fájlok** tárolását. 
+Magát a **CAFF fájlt** és az **Előnézetet** is Stringként tároljuk el, ahogy a CAFF fájl **Megalkotóját** is. A CAFF fájlban definiált **Tag**-eket egy String tömbként definiáltuk, hiszen ebből több is lehet. A **Létrehozás dátumát** Date típusként vettük fel a táblába. A **Tulajdonos**, avagy a user aki feltöltötte a CAFF-ot, eltérhet a **Megalkotótól**, így ezt egy külön **User** típusú mezőként tartjuk nyilván. A **Kommenteket** a CAFF-ok mellett tároljuk el egy komment tömbként.
+
+### Tranzakciók (transaction.js)
+Ebben a táblában a fizetéssel kapcsolatos **Tranzakciókat** realizáljuk.
+Tekintettel arra, hogy ezt a funkciót csak "szimulálni kell", nem is gondoltuk túl ezt a táblát. Egy **User** típusú **Vevő** és **CAFF** típusú **Terméken** kívül nem is tárolunk mást. Csupán arra használjuk, hogy tudjuk hogy melyik **User** melyik **CAFF**-ot "vette" már meg.
+
+### Logok (logs.js)
+Ebben a táblában valósítjuk meg a **Logolás** intézményét. A **Userek** által végrehajtott műveleteket auditálás céljából logoljuk az adatbázisba. Egy log bejegyzésről tárolunk egy szöveges leírást az elvégzett **Műveletről**, illetve egy **Időpontot** is társítunk mellé, hogy tudjuk mikor történt a művelet végrehajtása. A "Ki hajtotta végre a műveletet?" kérdésre a **User** típusú **user** mező ad választ.
+
+# NodeJS alapú backend
+A backend moduláris felépítésének köszönhetően nagyon egyszerű megérteni a működését. Webshop lévén a Frontend és a Backend REST Api-n keresztül beszélget egymással, kérés-válasz módszertant követve. A kérések célpontjai a /backend/routes/routes.js fájlban találhatóak. A **kommentezés** elég egyértelműen leírja, hogy melyik endpoint mit vár. Ugyanakkor egy **részletes leírás** is megtalálható ezekről itt a Wiki-n a **PictoGraphy backend endpoints oldalon**, ezért itt nem is részletezem ezeket, mivel minden szükséges információ megtalálható ott (talán még több is).
+
+## Route-ok
+A route-ok alatt definiálva vannak a végrehajtandó kódblokkok, úgynevezett middleware-ek. Ezek a /backend/middlewares mappában találhatóak. A felhasználói műveletek nagy részénél **JWT tokenekkel** azonosítjuk a felhasználót, és **autentikáljuk** a kérését. A login esetében a felhasználót a felhasználónév:jelszó páros azonosítja. A sikeres bejelentkezés esetén legeneráljuk a felhasználónak a **JWT tokent**, melynek felhasználásával tud csak további műveleteket végrehajtani. Ez utóbbit **ellenőrizzük** is minden releváns kérés esetén. A felhasználó minden műveletét **logoljuk** a megfelelő adatbázis táblába.
+
+## Hibaüzenetek
+A felhasználótól érkezett kéréseket illetően általában illik valami hibaüzenetet visszaadni, hiszen tájékoztatni kell a felhasználót az esetleges hibáról. Ezt mi is megtesszük, azonban a lehető legkevesebb side-channel információ kiszívárogtatására törekedtünk. Valamennyi esetben ugyanazt a 400-as http hibakódot küldjük vissza. Ez egy támadónak nem mond sokat, aki például Postmannel vagy curl-hívásokkal próbálkozik, csak annyit, hogy valahol hiba csúszott a számításaiba, de azt nem fogja tudni, hogy hol. A Frontend azonban kontextus függő, így a felhasználó kaphat egy minimális képet arról, hogy melyik művelet nem működött, de itt is csak a hiba szövegesen megfogalmazott tényét közöljük a felhasználóval, a rendszer mélyére ebben az esetben sem kapunk betekintést. Ezzel az orákulum típusú támadásokat gyakorlatilag ellehetetlenítettük, hiszen a támadó nem kap olyan minőségű hibaüzenetet, amivel javíthatná támadásának minőségét.
+A válaszidő mérésén alapuló támadásokra nem fordítottunk figyelmet.
+
+## HTTPS
+A kérések a publikus interneten természetesen HTTPS-en keresztül kerülnek továbbításra. Ehhez egy saját RSA kulcsot generáltunk amit az SSL titkosításhoz használunk. Ezt persze nehezményezi bármelyik mai böngésző, így kézzel kell letolni a torkán (importálni az elfogadott kulcsok közé). A HTTPS használata csak a lehallgatást teszi lehetővé, de a titkosítás megléte miatt ebből sem nyerhető releváns információ.
+
+## Adat validáció
+A felhasználótól kapott adatok többségét itt a backendben validáljuk, például a jelszó szerkezetét is, melynek az alábbi követelményeknek kell megfelelniük: legyen legalább 8 karakter, illetve tartalmazzon kis betűt, nagy betűt, számot, speciális karaktert.
+
+# Web alapú frontend
+A frontendnek végül a Vue JavScript frameworköt választottuk, szintén egyszerűsége miatt, illetve ezzel volt tapasztalatunk. Ennek megfelelően készültek el az egyszerűbb stílusú felhasználóbarát oldalak. Az oldalak használata intuitív:a bejelentkezés olyan mint bárhol máshol, ezt követően meg lehet tekinteni a saját CAFF-okat, illetve lehet a keresés mezőben keresést kezdeményezni a CAFF-ok között.
+
+# Tesztelés
+A websop-hoz nem írtunk explicit futtatható teszteket, elégségesnek éreztük a kézi tesztelés elvégzését, tekintettel a komplexitás csekély mértékére.
+A kézi tesztelés kitért minden frontend komponensre és backend end-pointra. Ezek elvégzésére egy webböngészőt (Firefox vagy Chrome), illetve a Postman programot használtuk.
+
+## Teszt forgatókönyvek és eredmények
+### teszt1
+### teszt2...
