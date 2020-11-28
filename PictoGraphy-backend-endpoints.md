@@ -360,6 +360,7 @@ Purpose: send comment to caff.
 Request requirements:
 * JWT should be valid
 * JWT should contain username that exists in the database
+* the caff with %caffid% should exist
 
 ### Response
 
@@ -405,6 +406,7 @@ None.
 Request requirements:
 * JWT should be valid
 * JWT should contain username that exists in the database
+* the caff with %caffid% should exist
 
 ### Response
 
@@ -486,6 +488,7 @@ None.
 Request requirements:
 * JWT should be valid
 * JWT should contain username that exists in the database
+* the caff with %caffid% should exist
 
 Note: if caff is already bought by the user, then it will successfully return the previous transaction's id.
 
@@ -517,6 +520,117 @@ curl --location --request GET 'https://localhost:3000/api/caff/5fc235a2639b4f25e
     "transactionId": "5fc23d80639b4f25ea0d32fe"
 }
 ```
+
+## Download caff
+
+Purpose: download a previously bought a caff.
+
+### Endpoint: GET /api/caff/%caffid%/download
+
+### Payload
+
+None.
+
+Request requirements:
+* JWT should be valid
+* JWT should contain username that exists in the database
+* the caff with %caffid% should exist
+* the caff with %caffid% should be already bought (with using appropriate endpoint) by the user
+
+### Response
+
+Successful response: 200 OK
+Successful response body: the caff file as raw octet stream
+
+Unsuccessful response: 400 BAD
+
+### Example valid curl call
+
+```
+curl --location --request GET 'https://localhost:3000/api/caff/5fc235a2639b4f25ea0d32fb/download' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3QiLCJpc0FkbWluIjpmYWxzZSwiaWF0IjoxNjA2NTY0NjQ5LCJleHAiOjE2MDY1NjcwNDl9.5KDnWJkptpndoNxIl3P1Hw8cdGr1yRzpr5qPc7k7tI4' \
+--output test.caff \
+--insecure
+```
+
+### Example valid response
+
+The caff file should be downloaded as **test.caff**.
+
+## Delete comment
+
+Purpose: download a previously bought a caff.
+
+### Endpoint: GET /api/caff/%caffid%/%commentid%/delete
+
+### Payload
+
+None.
+
+Request requirements:
+* JWT should be valid
+* JWT should contain username that exists in the database
+* the caff with %caffid% should exist
+* the comment with %commentid% should exist and be a comment of caff with %caffid%
+* the comment with %commentid% should be owned by the user with username (or user should be **admin**)
+
+### Response
+
+Successful response: 200 OK
+Successful response body:
+
+None.
+
+Unsuccessful response: 400 BAD
+
+### Example valid curl call
+
+```
+curl --location --request GET 'https://localhost:3000/api/caff/5fc235a2639b4f25ea0d32fb/5fc23b38639b4f25ea0d32fc/delete' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3QiLCJpc0FkbWluIjpmYWxzZSwiaWF0IjoxNjA2NTY0NjQ5LCJleHAiOjE2MDY1NjcwNDl9.5KDnWJkptpndoNxIl3P1Hw8cdGr1yRzpr5qPc7k7tI4' \
+--insecure
+```
+
+### Example valid response
+
+None.
+
+## Delete caff
+
+Purpose: download a previously bought a caff.
+
+### Endpoint: GET /api/caff/%caffid%/delete
+
+### Payload
+
+None.
+
+Request requirements:
+* JWT should be valid
+* JWT should contain username that exists in the database
+* the caff with %caffid% should exist
+* the caff with %caffid% should be owned by the user (or user should be **admin**)
+
+### Response
+
+Successful response: 200 OK
+Successful response body:
+
+None.
+
+Unsuccessful response: 400 BAD
+
+### Example valid curl call
+
+```
+curl --location --request GET 'https://localhost:3000/api/caff/5fc235a2639b4f25ea0d32fb/delete' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3QiLCJpc0FkbWluIjpmYWxzZSwiaWF0IjoxNjA2NTY0NjQ5LCJleHAiOjE2MDY1NjcwNDl9.5KDnWJkptpndoNxIl3P1Hw8cdGr1yRzpr5qPc7k7tI4' \
+--insecure
+```
+
+### Example valid response
+
+None.
 
 
 
