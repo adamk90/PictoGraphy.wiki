@@ -390,6 +390,87 @@ curl --location --request POST 'https://localhost:3000/api/caff/5fc235a2639b4f25
 }
 ```
 
+## Get caff details
+
+Purpose: get the details of one caff.
+
+### Endpoint: GET /api/caff/%caffid%
+
+### Payload
+
+None.
+
+Request requirements:
+* JWT should be valid
+* JWT should contain username that exists in the database
+
+### Response
+
+Successful response: 200 OK
+Successful response body:
+
+```
+{ 'caff': {
+    'id': '...', //<- ObjectId
+    'previewBmp': '...',  //<- string path to server static image
+    'uploader': '...', //<- string username
+    'creator': '...', //<- string
+    'creationDate': ..., //<- Date 
+    'tags': [
+       'tag1', //<- string
+       'tag2',
+       // ...
+    ],
+    'comments': [
+       {
+         'id': '...', //<- ObjectId
+         'comment': '...', //<- string comment text
+         'user': '...', //<- string username
+         'date': '...' //<- Date
+       },
+       //...
+    ]
+  }
+}
+```
+
+Unsuccessful response: 400 BAD
+
+### Example valid curl call
+
+```
+curl --location --request GET 'https://localhost:3000/api/caff/5fc235a2639b4f25ea0d32fb' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3QiLCJpc0FkbWluIjpmYWxzZSwiaWF0IjoxNjA2NTY0NjQ5LCJleHAiOjE2MDY1NjcwNDl9.5KDnWJkptpndoNxIl3P1Hw8cdGr1yRzpr5qPc7k7tI4' \
+--insecure
+```
+
+### Example valid response
+
+```
+{
+    "caff": {
+        "id": "5fc235a2639b4f25ea0d32fb",
+        "previewBmp": "/images/previews/5fc235a2639b4f25ea0d32fb_preview.bmp",
+        "uploader": "test",
+        "creator": "Test Creator",
+        "creationDate": "2020-07-02T12:50:00.000Z",
+        "tags": [
+            "landscape",
+            "sunset",
+            "mountains"
+        ],
+        "comments": [
+            {
+                "id": "5fc23b38639b4f25ea0d32fc",
+                "comment": "teszt komment",
+                "user": "test",
+                "date": "2020-11-28T11:57:44.137Z"
+            }
+        ]
+    }
+}
+```
+
 
 
 
