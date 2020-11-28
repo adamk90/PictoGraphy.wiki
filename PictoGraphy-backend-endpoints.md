@@ -172,6 +172,8 @@ curl --location --request POST 'https://localhost:3000/api/upload' \
 
 ## Search caffs
 
+Purpose: search for caff files (or get all).
+
 ### Endpoint: GET /api/search
 
 This endpoint can only be used after authentication, so the request should contain valid JWT token in the Authorization header (as Bearer token).
@@ -190,7 +192,6 @@ None.
 Request requirements:
 * JWT should be valid
 * JWT should contain username that exists in the database
-* Caff file should be a valid Caff file (parser should parse it successfully)
 
 ### Response
 
@@ -256,6 +257,76 @@ curl --location --request GET 'https://localhost:3000/api/search' \
                 "mountains"
             ]
         },
+        {
+            "id": "5fc235a2639b4f25ea0d32fb",
+            "previewBmp": "/images/previews/5fc235a2639b4f25ea0d32fb_preview.bmp",
+            "uploader": "test",
+            "creator": "Test Creator",
+            "creationDate": "2020-07-02T12:50:00.000Z",
+            "tags": [
+                "landscape",
+                "sunset",
+                "mountains"
+            ]
+        }
+    ]
+}
+```
+
+## My caffs
+
+Purpose: gets all the caff files the user uploaded.
+
+### Endpoint: GET /api/my-caffs
+
+### Payload
+
+None.
+
+Request requirements:
+* JWT should be valid
+* JWT should contain username that exists in the database
+
+### Response
+
+Successful response: 200 OK
+Successful response body:
+
+```
+{ 
+    'caffs': [
+        {
+            'id': '...', //<- ObjectId
+            'previewBmp': '...',  //<- string path to server static image
+            'uploader': '...', //<- string username
+            'creator': '...', //<- string
+            'creationDate': ..., //<- Date 
+            'tags': [
+               'tag1', //<- string
+               'tag2',
+               // ...
+            ]
+        },
+        //...
+    ]
+}
+```
+
+Unsuccessful response: 400 BAD
+
+### Example valid curl call
+
+```
+curl --location --request GET 'https://localhost:3000/api/my-caffs' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3QiLCJpc0FkbWluIjpmYWxzZSwiaWF0IjoxNjA2NTYyMDQwLCJleHAiOjE2MDY1NjQ0NDB9.r3zj85Co02nS3PbDzcB-GSkMUoEWyoSJkcB8YW0m5EM' \
+--insecure
+```
+
+### Example valid response
+
+```
+{
+    "caffs": [
         {
             "id": "5fc235a2639b4f25ea0d32fb",
             "previewBmp": "/images/previews/5fc235a2639b4f25ea0d32fb_preview.bmp",
