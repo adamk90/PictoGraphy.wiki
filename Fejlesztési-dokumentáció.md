@@ -29,7 +29,7 @@ Ebben a táblában valósítjuk meg a **Logolás** intézményét. A **Userek** 
 A backend moduláris felépítésének köszönhetően nagyon egyszerű megérteni a működését. Webshop lévén a Frontend és a Backend REST Api-n keresztül beszélget egymással, kérés-válasz módszertant követve. A kérések célpontjai a /backend/routes/routes.js fájlban találhatóak. A **kommentezés** elég egyértelműen leírja, hogy melyik endpoint mit vár. Ugyanakkor egy **részletesebb leírás** is megtalálható ezekről itt a Wiki-n a **PictoGraphy backend endpoints oldalon**, ezért itt nem is részletezem ezeket, mivel minden szükséges információ megtalálható ott (talán még több is).
 
 ## Route-ok
-A route-ok alatt definiálva vannak a végrehajtandó kódblokkok, úgynevezett middleware-ek. Ezek a /backend/middlewares mappában találhatóak. A felhasználói műveletek nagy részénél **JWT tokenekkel** azonosítjuk a felhasználót, és **autentikáljuk** a kérését. A login esetében a felhasználót a felhasználónév:jelszó páros azonosítja. A sikeres bejelentkezés esetén legeneráljuk a felhasználónak a **JWT tokent**, melynek felhasználásával tud csak további műveleteket végrehajtani. Ez utóbbit **ellenőrizzük** is minden releváns kérés esetén. A felhasználó minden műveletét **logoljuk** a megfelelő adatbázis táblába. A JWT tokenek időben limitált érvényűek, lejáratuk _**??40 perc??**_.
+A route-ok alatt definiálva vannak a végrehajtandó kódblokkok, úgynevezett middleware-ek. Ezek a /backend/middlewares mappában találhatóak. A felhasználói műveletek nagy részénél **JWT tokenekkel** azonosítjuk a felhasználót, és **autentikáljuk** a kérését. A login esetében a felhasználót a felhasználónév:jelszó páros azonosítja. A sikeres bejelentkezés esetén legeneráljuk a felhasználónak a **JWT tokent**, melynek felhasználásával tud csak további műveleteket végrehajtani. Ez utóbbit **ellenőrizzük** is minden releváns kérés esetén. A felhasználó minden műveletét **logoljuk** a megfelelő adatbázis táblába. A JWT tokenek időben limitált érvényűek, lejáratuk 40 perc.
 
 ## Hibaüzenetek
 A felhasználótól érkezett kéréseket illetően általában illik valami hibaüzenetet visszaadni, hiszen tájékoztatni kell a felhasználót az esetleges hibáról. Ezt mi is megtesszük, azonban a lehető legkevesebb side-channel információ kiszívárogtatására törekedtünk. Valamennyi esetben ugyanazt a 400-as http hibakódot küldjük vissza. Ez egy támadónak nem mond sokat, aki például Postmannel vagy curl-hívásokkal próbálkozik, csak annyit, hogy valahol hiba csúszott a számításaiba, de azt nem fogja tudni, hogy hol. A Frontend azonban kontextus függő, így a felhasználó kaphat egy minimális képet arról, hogy melyik művelet nem működött, de itt is csak a hiba szövegesen megfogalmazott tényét közöljük a felhasználóval, a rendszer mélyére ebben az esetben sem kapunk betekintést. Ezzel az orákulum típusú támadásokat gyakorlatilag ellehetetlenítettük, hiszen a támadó nem kap olyan minőségű hibaüzenetet, amivel javíthatná támadásának minőségét.
@@ -43,13 +43,14 @@ A felhasználótól kapott adatok többségét itt a backendben validáljuk, pé
 
 # Web alapú frontend
 A frontendnek végül a Vue JavScript frameworköt választottuk, szintén egyszerűsége miatt, illetve ezzel volt tapasztalatunk. Ennek megfelelően készültek el az egyszerűbb stílusú felhasználóbarát oldalak. Az oldalak használata intuitív:a bejelentkezés olyan mint bárhol máshol, ezt követően meg lehet tekinteni a saját CAFF-okat, illetve lehet a keresés mezőben keresést kezdeményezni a CAFF-ok között.
+A frontend tároltat egy cookie-t a böngészővel. A cookie beállításai közt beállítottuk az HttpOnly, és secure tulajdonságokat, így csak HTTP(S) kapcsolat fér ehhez hozzá, és kiküldése csak titkosítottan, HTTPS-en keresztül történhet.
 
 # Tesztelés
 A websop-hoz nem írtunk explicit futtatható teszteket, elégségesnek éreztük a kézi tesztelés elvégzését, tekintettel a komplexitás csekély mértékére.
 A kézi tesztelés kitért minden frontend komponensre és backend end-pointra. Ezek elvégzésére egy webböngészőt (Firefox vagy Chrome), illetve a Postman programot használtuk.
 
 ## Teszt forgatókönyvek és eredmények
-Minden forgatókönyv esetén 
+Minden forgatókönyv esetén úgy tekintjük, hogy ha egy User képes a saját dolgait kezelni, akkor egy Admin is, hiszen ő is egy user. A különbség annyi, hogy a nem saját dolgokra indított műveletek is sikeresen lefutnak Admin esetében.
 
 ### Teszt 1: Regisztráció
 ### Teszt 2a: Login, helyes adatokkal
