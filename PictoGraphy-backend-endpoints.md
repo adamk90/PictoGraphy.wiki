@@ -343,6 +343,53 @@ curl --location --request GET 'https://localhost:3000/api/my-caffs' \
 }
 ```
 
+## Comment
+
+Purpose: send comment to caff.
+
+### Endpoint: POST /api/caff/%caffid%/comment
+
+### Payload
+
+{
+  'comment': '...' //<- comment string
+}
+
+Request requirements:
+* JWT should be valid
+* JWT should contain username that exists in the database
+
+### Response
+
+Successful response: 200 OK
+Successful response body:
+
+```
+{ 
+    'commentId': '...' //<- ObjectId
+}
+```
+
+Unsuccessful response: 400 BAD
+
+### Example valid curl call
+
+```
+curl --location --request POST 'https://localhost:3000/api/caff/5fc235a2639b4f25ea0d32fb/comment' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3QiLCJpc0FkbWluIjpmYWxzZSwiaWF0IjoxNjA2NTY0NjQ5LCJleHAiOjE2MDY1NjcwNDl9.5KDnWJkptpndoNxIl3P1Hw8cdGr1yRzpr5qPc7k7tI4' \
+--data-raw '{"comment": "teszt komment"}' \
+--insecure
+```
+
+### Example valid response
+
+```
+{
+    "commentId": "5fc23b38639b4f25ea0d32fc"
+}
+```
+
 
 
 
