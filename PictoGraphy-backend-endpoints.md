@@ -1,8 +1,10 @@
 # Documentation of the endpoints
 
-For testing purposes, an 'admin' user is always added with fix password 'P!ct0Gr4phy'. It can be used to check admin privileges.
+For testing purposes, an **admin** user is always added with fix password **P!ct0Gr4phy**. It can be used to check admin privileges.
 
 ## Registration
+
+Purpose: registers the user.
 
 ### Endpoint: POST /api/register
 
@@ -15,7 +17,7 @@ For testing purposes, an 'admin' user is always added with fix password 'P!ct0Gr
 }
 ```
 
-Payload requirements:
+Request requirements:
 * username should be at least 3 characters long
 * username should be unique among the database (no duplicate users)
 * password should be at least 8 characters long
@@ -50,6 +52,8 @@ None.
 
 ## Login
 
+Purpose: logins the user.
+
 ### Endpoint: POST /api/login
 
 ### Payload
@@ -60,7 +64,7 @@ None.
 }
 ```
 
-Payload requirements:
+Request requirements:
 * username should be already in database
 * password should match password in database
 
@@ -98,6 +102,8 @@ curl --location --request POST 'https://localhost:3000/login' \
 
 ## Upload
 
+Purpose: uploads caff file for user.
+
 ### Endpoint: POST /api/upload
 
 This endpoint can only be used after authentication, so the request should contain valid JWT token in the Authorization header (as Bearer token).
@@ -106,7 +112,7 @@ This endpoint can only be used after authentication, so the request should conta
 
 The caff file.
 
-Payload requirements:
+Request requirements:
 * JWT should be valid
 * JWT should contain username that exists in the database
 * Caff file should be a valid Caff file (parser should parse it successfully)
@@ -163,5 +169,109 @@ curl --location --request POST 'https://localhost:3000/api/upload' \
   }
 }
 ```
+
+## Search caffs
+
+### Endpoint: GET /api/search
+
+This endpoint can only be used after authentication, so the request should contain valid JWT token in the Authorization header (as Bearer token).
+
+Optional query parameters:
+* should contain searchBy= (currently only supports 'tag' -> searchBy=tag)
+* should contain q= (which can be a valid regex)
+* example: /api/search?searchBy=tag&q=land.*
+
+If no (or not valid) query parameters present, it returns all the caffs.
+
+### Payload
+
+None.
+
+Request requirements:
+* JWT should be valid
+* JWT should contain username that exists in the database
+* Caff file should be a valid Caff file (parser should parse it successfully)
+
+### Response
+
+Successful response: 200 OK
+Successful response body:
+
+```
+{ 
+    'caffs': [
+        {
+            'id': '...', //<- ObjectId
+            'previewBmp': '...',  //<- string path to server static image
+            'uploader': '...', //<- string username
+            'creator': '...', //<- string
+            'creationDate': ..., //<- Date 
+            'tags': [
+               'tag1', //<- string
+               'tag2',
+               // ...
+            ]
+        },
+        //...
+    ]
+}
+```
+
+Unsuccessful response: 400 BAD
+
+### Example valid curl call
+
+```
+curl --location --request GET 'https://localhost:3000/api/search' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3QiLCJpc0FkbWluIjpmYWxzZSwiaWF0IjoxNjA2NTYyMDQwLCJleHAiOjE2MDY1NjQ0NDB9.r3zj85Co02nS3PbDzcB-GSkMUoEWyoSJkcB8YW0m5EM' \
+--insecure
+```
+
+### Example valid response
+
+```
+{
+    "caffs": [
+        {
+            "id": "5fc1b5eedd72525c629ec48e",
+            "previewBmp": "/images/previews/5fc1b5eedd72525c629ec48e_preview.bmp",
+            "uploader": "admin",
+            "creator": "Test Creator",
+            "creationDate": "2020-07-02T12:50:00.000Z",
+            "tags": [
+                "landscape",
+                "sunset",
+                "mountains"
+            ]
+        },
+        {
+            "id": "5fc1cfc54a34727262b2a33b",
+            "previewBmp": "/images/previews/5fc1cfc54a34727262b2a33b_preview.bmp",
+            "uploader": "test2",
+            "creator": "Test Creator",
+            "creationDate": "2020-07-02T12:50:00.000Z",
+            "tags": [
+                "landscape",
+                "sunset",
+                "mountains"
+            ]
+        },
+        {
+            "id": "5fc235a2639b4f25ea0d32fb",
+            "previewBmp": "/images/previews/5fc235a2639b4f25ea0d32fb_preview.bmp",
+            "uploader": "test",
+            "creator": "Test Creator",
+            "creationDate": "2020-07-02T12:50:00.000Z",
+            "tags": [
+                "landscape",
+                "sunset",
+                "mountains"
+            ]
+        }
+    ]
+}
+```
+
+
 
 
