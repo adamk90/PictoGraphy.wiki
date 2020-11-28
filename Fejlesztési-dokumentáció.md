@@ -7,7 +7,7 @@ Adatbázisnak MongoDB-t használtunk annak egyszerűsége és könnyű implement
 ## Adatbázis táblák
 ### Felhasználók (user.js)
 Ebben a táblában menedzseljük a **Userek** összes releváns adatát.
-Az egyedi Sting típusú **Nevén** és **Email címén** kívül ide tartozik még **jelszó**, és az hogy az adott felhasználó **Admin-e**. A **jelszavakat** sózzuk és hasheljük, majd az így kapott értéket a következő módon tároljuk String-ként: Hash(Password & salt) + salt. A jelszó követelményekre a későbbiekben térünk ki. Az Adminok megkülönböztetésére egy Boolean változót tartunk fenn. 
+Az egyedi String típusú **Nevén** és **Email címén** kívül ide tartozik még **jelszó**, és az hogy az adott felhasználó **Admin-e**. A **jelszavakat** sózzuk és hasheljük, majd az így kapott értéket a következő módon tároljuk String-ként: Hash(Password & salt) + salt. A jelszó követelményekre a későbbiekben térünk ki. Az Adminok megkülönböztetésére egy Boolean változót tartunk fenn. 
 Az Admin előre kézzel beégetett Usert jelent, tehát új User nem tud Adminként regisztrálni.
 
 ### Kommentek (comment.js)
