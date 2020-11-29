@@ -638,7 +638,7 @@ None.
 
 Purpose: get user's email and other data.
 
-### Endpoint: POST /api/user
+### Endpoint: GET /api/user
 
 ### Payload
 
