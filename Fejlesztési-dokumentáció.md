@@ -82,7 +82,8 @@ Zsolt2 felhasználó törli saját kommentjét.
 
 ### Teszt 5: Nem saját komment törlése (Csak Admin esetén sikeres)
 Lehetőség hiánya..
-<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/cant_delete_comment.PNG"><figcaption>Másik user komment törlése</figcaption></figure>
+<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/cant_delete_comment.PNG">
+<figcaption>Másik user komment törlése</figcaption></figure>
 
 <figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/admin_can_delete_everything.PNG"><figcaption>Admin mindent tud törölni</figcaption></figure>
 
