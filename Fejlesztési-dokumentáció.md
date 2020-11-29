@@ -59,32 +59,32 @@ Minden forgatókönyv esetén úgy tekintjük, hogy ha egy User képes a saját 
 <figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/sign_up.PNG"><figcaption>Regisztráció</figcaption></figure>
 
 ### Teszt 2a: Login, helyes adatokkal
-
+A helyes adatokkal történő bejelentkezés esetén nem érkezik hibaüzenet. A sikeres bejelentkezést követően CAFF-ok egész világa tárulhat a felhasználó szeme elé.
 <figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/login_ok.PNG"><figcaption>Sikeres bejelentkezés</figcaption></figure>
 
 ### Teszt 2b: Login, de rossz felhasználónév
-
+Rossz felhasználónév esetén tájékoztatjuk a felhasználót a hiba esetleges forrásának okáról.
 <figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/login_bad_username.PNG"><figcaption>Rossz felhasználónévvel</figcaption></figure>
 
 ### Teszt 2c: Login, de rossz jelszó
-
+Rossz jelszó esetén tájékoztatjuk a felhasználót a hiba esetleges forrásának okáról. A hiba ugyanaz, mint a "rossz felhasználónév" esetben.
 <figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/login_bad_pass.PNG"><figcaption>Rossz jelszóval</figcaption></figure>
 
 ### Teszt 3: Saját komment készítése
-
+Egy lelkes felhasználó sikeresen posztolta első kommentjét egy CAFF alá.
 <figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/adding_comment.PNG"><figcaption>Első komment</figcaption></figure>
 
 ### Teszt 4: Saját komment törlése
-Zsolt2 felhasználó törli saját kommentjét.
+Zsolt2 felhasználó létrehozott egy kommentet, de rájött hogy nem illik oda, ezért szeretné eltávolítani. Ezt sikerül is megtennie.
 <figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/deleting_comment1.PNG"><figcaption>Komment törlés, megerősítés</figcaption></figure>
-
+A kommentje eltűnt.
 <figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/deleting_comment2.PNG"><figcaption>Komment törlés</figcaption></figure>
 
 ### Teszt 5: Nem saját komment törlése (Csak Admin esetén sikeres)
-Lehetőség hiánya..
-<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/cant_delete_comment.PNG">
-<figcaption>Másik user komment törlése</figcaption></figure>
+A felhasználó lehetőséget sem kap arra, hogy egy másik felhasználó kommentjét törölje (kis kuka ikon).
+<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/cant_delete_comment.PNG"><figcaption>Másik user komment törlése</figcaption></figure>
 
+Ugyanakkor az Admin jogosultásgú személy képes ezt megtenni.
 <figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/admin_can_delete_everything.PNG"><figcaption>Admin mindent tud törölni</figcaption></figure>
 
 ### Teszt 6a: Helyes CAFF feltöltése
@@ -92,24 +92,29 @@ Lehetőség hiánya..
 <figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/CAFF_upload.PNG"><figcaption>CAFF fájl feltöltése</figcaption></figure>
 
 ### Teszt 7b: Hibás CAFF feltöltése
-
+CAFF feltöltése közben felmerülő hibáról tájékoztatjuk a felhasználót. Valószínűleg a CAFF lehetett hibás.
 <figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/bad_caff_upload.PNG"><figcaption>Hibás CAFF fájl feltöltése</figcaption></figure>
 
 ### Teszt 8: Saját CAFF letöltése
 
 <figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/downloadCAFF.PNG"><figcaption>CAFF letöltése</figcaption></figure>
 
-### Teszt 9: Saját CAFF törlése
+### Teszt 9a: CAFF keresés TAG alapján
+Keresés mezőbe írt kulcsszóval alapján fog a TAG-ek között keresni.
+<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/search_for_tag1_cafftag.PNG"><figcaption>CAFF keresés</figcaption></figure>
 
-<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/purchase_ciff.PNG"><figcaption>CAFF törlése</figcaption></figure>
+### Teszt 9b: Összes CAFF listázása
+Üresen hagyott keresés mező esetén minden CAFF megjelenik.
+<figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/everyCAFF.PNG"><figcaption>CAFF keresés</figcaption></figure>
 
 ### Teszt 10: Nem saját CAFF törlése (Csak Admin esetén sikeres)
-
+A felhasználó képtelen egy másik felhasználó CAFF fájlját törölni.
 <figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/cant_delete_other_user_caff.PNG"><figcaption>CAFF törlése</figcaption></figure>
 
+De egy Admin természetesen képes rá.
 <figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/caff_deleted_by_admin.PNG"><figcaption>CAFF törlése</figcaption></figure>
 
 ### Teszt 11: Nem saját CAFF "vásárlása" és letöltése
-
+Sikeres vásárlás esetén letölthetővé válik a CAFF fájl.
 <figure><img src="https://github.com/adamk90/PictoGraphy/blob/master/images/purchase_ciff.PNG"><figcaption>CAFF vásárlás</figcaption></figure>
 
