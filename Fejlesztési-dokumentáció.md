@@ -45,7 +45,7 @@ A felhasználótól kapott adatok többségét itt a backendben validáljuk, pé
 
 # Web alapú frontend
 A frontendnek végül a Vue JavScript frameworköt választottuk, szintén egyszerűsége miatt, illetve ezzel volt tapasztalatunk. Ennek megfelelően készültek el az egyszerűbb stílusú felhasználóbarát oldalak. Az oldalak használata intuitív:a bejelentkezés olyan mint bárhol máshol, ezt követően meg lehet tekinteni a saját CAFF-okat, illetve lehet a keresés mezőben keresést kezdeményezni a CAFF-ok között.
-A frontend tároltat egy cookie-t a böngészővel. A cookie beállításai közt beállítottuk az HttpOnly, és secure tulajdonságokat, így csak HTTP(S) kapcsolat fér ehhez hozzá, és kiküldése csak titkosítottan, HTTPS-en keresztül történhet.
+A frontend tároltat egy cookie-t a böngészővel. A cookie beállításai közt beállítottuk a secure tulajdonságot, így csak HTTP(S) kapcsolat fér ehhez hozzá, és kiküldése csak titkosítottan, HTTPS-en keresztül történhet. Az XSS védelem érdekében szükgés lenne még a httpOnly tulajdonságra is, ám ezt a *nuxtjs* auth modulja még nem [támogatja](https://github.com/nuxt-community/auth-module/issues/92?fbclid=IwAR1jo8X4fqY4j3gvGHZjWls6Jxg9Vnff9SbqqZ9bD7MHWwdwxT8fcRkG2o0).
 
 # Tesztelés
 A websop-hoz nem írtunk explicit futtatható teszteket, elégségesnek éreztük a kézi tesztelés elvégzését, tekintettel a komplexitás csekély mértékére.
