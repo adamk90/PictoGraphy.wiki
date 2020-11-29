@@ -110,5 +110,5 @@ Lehetőség hiánya..
 
 ### Teszt 11: Nem saját CAFF "vásárlása" és letöltése
 
-<figure><img src="images/purchase_ciff.png"><figcaption>CAFF vásárlás</figcaption></figure>
+<figure><img src="https://github.com/adamk90/PictoGraphy/tree/master/images/purchase_ciff.png"><figcaption>CAFF vásárlás</figcaption></figure>
 
