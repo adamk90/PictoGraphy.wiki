@@ -419,7 +419,8 @@ Successful response body:
     'previewBmp': '...',  //<- string path to server static image
     'uploader': '...', //<- string username
     'creator': '...', //<- string
-    'creationDate': ..., //<- Date 
+    'creationDate': '...', //<- Date
+    'isOwner': '...', //<- boolean (if requesting user uploaded it or already bought it it's true, else false)
     'tags': [
        'tag1', //<- string
        'tag2',
@@ -458,6 +459,7 @@ curl --location --request GET 'https://localhost:3000/api/caff/5fc235a2639b4f25e
         "uploader": "test",
         "creator": "Test Creator",
         "creationDate": "2020-07-02T12:50:00.000Z",
+        "isOwner": false,
         "tags": [
             "landscape",
             "sunset",
@@ -623,14 +625,65 @@ Unsuccessful response: 400 BAD
 ### Example valid curl call
 
 ```
-curl --location --request GET 'https://localhost:3000/api/caff/5fc235a2639b4f25ea0d32fb/delete' \
---header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3QiLCJpc0FkbWluIjpmYWxzZSwiaWF0IjoxNjA2NTY0NjQ5LCJleHAiOjE2MDY1NjcwNDl9.5KDnWJkptpndoNxIl3P1Hw8cdGr1yRzpr5qPc7k7tI4' \
+curl --location --request GET 'https://localhost:3000/api/caff/5fc3af1595e7c06f43bb54a3/delete' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3QiLCJpc0FkbWluIjpmYWxzZSwiaWF0IjoxNjA2Njc5Mjc0LCJleHAiOjE2MDY2ODE2NzR9.CNN7cUTMimAPe6Ll9fVeVacEDEa5KfVh1I739nX4jsA' \
 --insecure
 ```
 
 ### Example valid response
 
 None.
+
+## Get user data
+
+Purpose: get user's email and other data.
+
+### Endpoint: POST /api/user
+
+### Payload
+
+None.
+
+Request requirements:
+* JWT should be valid
+* JWT should contain username that exists in the database
+
+### Response
+
+Successful response: 200 OK
+Successful response body:
+
+{
+  'user': {
+          'username': '...', //<- string 
+          'email': '...', //<- string
+          'isAdmin': '...', //<- boolean
+          'id': '...' //<- ObjectId
+        } 
+}
+
+Unsuccessful response: 400 BAD
+
+### Example valid curl call
+
+```
+curl --location --request GET 'https://localhost:3000/api/user' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3QiLCJpc0FkbWluIjpmYWxzZSwiaWF0IjoxNjA2NTY0NjQ5LCJleHAiOjE2MDY1NjcwNDl9.5KDnWJkptpndoNxIl3P1Hw8cdGr1yRzpr5qPc7k7tI4' \
+--insecure
+```
+
+### Example valid response
+
+```
+{
+    "user": {
+        "username": "test",
+        "email": "test@test",
+        "isAdmin": false,
+        "id": "5fc22fcf75d4992285c03e29"
+    }
+}
+```
 
 
 
