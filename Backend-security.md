@@ -72,3 +72,7 @@ To be able to securely communicate with the backend, it uses https. This way, se
 ## Errors
 
 In case of any errors, 400 BAD response is send. This way it is ensured that no information is leaked about the type of error happened.
+
+## Logging
+
+For each caff upload, caff download, send comment, delete caff and delete comment activities the actor of the activity and the subject of the activity is logged with a timestamp in the database.
