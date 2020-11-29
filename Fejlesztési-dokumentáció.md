@@ -56,46 +56,59 @@ Minden forgatókönyv esetén úgy tekintjük, hogy ha egy User képes a saját 
 
 ### Teszt 1: Regisztráció
 
-![Regisztráció](images/sign_up)
+<figure><img src="images/sign_up.png"><figcaption>Regisztráció</figcaption></figure>
 
 ### Teszt 2a: Login, helyes adatokkal
 
-![Sikeres bejelentkezés](images/login_ok)
+<figure><img src="images/login_ok.png"><figcaption>Sikeres bejelentkezés</figcaption></figure>
 
 ### Teszt 2b: Login, de rossz felhasználónév
 
+<figure><img src="images/login_bad_username.png"><figcaption>Rossz felhasználónévvel</figcaption></figure>
 
 ### Teszt 2c: Login, de rossz jelszó
 
+<figure><img src="images/login_bad_pass.png"><figcaption>Rossz jelszóval</figcaption></figure>
 
-### Teszt 3: Elfelejtett jelszó funkció
+### Teszt 3: Saját komment készítése
 
+<figure><img src="images/adding_comment.png"><figcaption>Első komment</figcaption></figure>
 
-### Teszt 4: Saját komment készítése
+### Teszt 4: Saját komment törlése
+Zsolt2 felhasználó törli saját kommentjét.
+<figure><img src="images/deleting_comment1.png"><figcaption>Komment törlés, megerősítés</figcaption></figure>
 
+<figure><img src="images/deleting_comment2.png"><figcaption>Komment törlés</figcaption></figure>
 
-### Teszt 5: Saját komment törlése
+### Teszt 5: Nem saját komment törlése (Csak Admin esetén sikeres)
+Lehetőség hiánya..
+<figure><img src="images/cant_delete_comment.png"><figcaption>Másik user komment törlése</figcaption></figure>
 
+<figure><img src="images/admin_can_delete_everything.png"><figcaption>Admin mindent tud törölni</figcaption></figure>
 
-### Teszt 6: Nem saját komment törlése (Csak Admin esetén sikeres)
+### Teszt 6a: Helyes CAFF feltöltése
 
+<figure><img src="images/CAFF_upload.png"><figcaption>CAFF fájl feltöltése</figcaption></figure>
 
-### Teszt 7: Saját CAFF feltöltése
+### Teszt 7b: Hibás CAFF feltöltése
 
+<figure><img src="images/bad_caff_upload.png"><figcaption>Hibás CAFF fájl feltöltése</figcaption></figure>
 
 ### Teszt 8: Saját CAFF letöltése
 
+<figure><img src="images/downloadCAFF.png"><figcaption>CAFF letöltése</figcaption></figure>
 
 ### Teszt 9: Saját CAFF törlése
 
+<figure><img src="images/purchase_ciff.png"><figcaption>CAFF törlése</figcaption></figure>
 
 ### Teszt 10: Nem saját CAFF törlése (Csak Admin esetén sikeres)
 
+<figure><img src="images/cant_delete_other_user_caff.png"><figcaption>CAFF törlése</figcaption></figure>
+
+<figure><img src="images/caff_deleted_by_admin.png"><figcaption>CAFF törlése</figcaption></figure>
 
 ### Teszt 11: Nem saját CAFF "vásárlása" és letöltése
 
-
-### Teszt 12: CAFF keresése
-
-
+<figure><img src="images/purchase_ciff.png"><figcaption>CAFF vásárlás</figcaption></figure>
 
