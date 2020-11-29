@@ -47,7 +47,7 @@ A frontend tároltat egy cookie-t a böngészővel. A cookie beállításai köz
 
 # Tesztelés
 A websop-hoz nem írtunk explicit futtatható teszteket, elégségesnek éreztük a kézi tesztelés elvégzését, tekintettel a komplexitás csekély mértékére.
-A kézi tesztelés kitért minden frontend komponensre és backend end-pointra. Ezek elvégzésére egy webböngészőt (Firefox vagy Chrome), illetve a Postman programot használtuk.
+A kézi tesztelés kitért minden frontend komponensre és felhasználói use-case-re. Ezek elvégzésére egy webböngészőt (Firefox vagy Chrome) használtuk.
 
 ## Teszt forgatókönyvek és eredmények
 Minden forgatókönyv esetén úgy tekintjük, hogy ha egy User képes a saját dolgait kezelni, akkor egy Admin is, hiszen ő is egy user. A különbség annyi, hogy a nem saját dolgokra indított műveletek is sikeresen lefutnak Admin esetében.
@@ -59,11 +59,11 @@ Minden forgatókönyv esetén úgy tekintjük, hogy ha egy User képes a saját 
 ### Teszt 3: Elfelejtett jelszó funkció
 ### Teszt 4: Saját komment készítése
 ### Teszt 5: Saját komment törlése
-### Teszt 6: Nem saját komment törlése
+### Teszt 6: Nem saját komment törlése (Csak Admin esetén sikeres)
 ### Teszt 7: Saját CAFF feltöltése
 ### Teszt 8: Saját CAFF letöltése
 ### Teszt 9: Saját CAFF törlése
-### Teszt 10: Nem saját CAFF törlése
-### Teszt 11: Nem saját CAFF "vásárlása"
+### Teszt 10: Nem saját CAFF törlése (Csak Admin esetén sikeres)
+### Teszt 11: Nem saját CAFF "vásárlása" és letöltése
 ### Teszt 12: CAFF keresése
 
