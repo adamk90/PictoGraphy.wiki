@@ -106,7 +106,7 @@ Lehetőség hiánya..
 
 <figure><img src="images/cant_delete_other_user_caff.png"><figcaption>CAFF törlése</figcaption></figure>
 
-<figure><img src="images/caff_deleted_by_admin.png"><figcaption>CAFF törlése</figcaption></figure>
+<figure><img src="images/caff_deleted_by_admin.PNG"><figcaption>CAFF törlése</figcaption></figure>
 
 ### Teszt 11: Nem saját CAFF "vásárlása" és letöltése
 
