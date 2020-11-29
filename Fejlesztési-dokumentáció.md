@@ -55,17 +55,47 @@ A kézi tesztelés kitért minden frontend komponensre és felhasználói use-ca
 Minden forgatókönyv esetén úgy tekintjük, hogy ha egy User képes a saját dolgait kezelni, akkor egy Admin is, hiszen ő is egy user. A különbség annyi, hogy a nem saját dolgokra indított műveletek is sikeresen lefutnak Admin esetében.
 
 ### Teszt 1: Regisztráció
+
+![Regisztráció](images/sign_up)
+
 ### Teszt 2a: Login, helyes adatokkal
+
+![Sikeres bejelentkezés](images/login_ok)
+
 ### Teszt 2b: Login, de rossz felhasználónév
+
+
 ### Teszt 2c: Login, de rossz jelszó
+
+
 ### Teszt 3: Elfelejtett jelszó funkció
+
+
 ### Teszt 4: Saját komment készítése
+
+
 ### Teszt 5: Saját komment törlése
+
+
 ### Teszt 6: Nem saját komment törlése (Csak Admin esetén sikeres)
+
+
 ### Teszt 7: Saját CAFF feltöltése
+
+
 ### Teszt 8: Saját CAFF letöltése
+
+
 ### Teszt 9: Saját CAFF törlése
+
+
 ### Teszt 10: Nem saját CAFF törlése (Csak Admin esetén sikeres)
+
+
 ### Teszt 11: Nem saját CAFF "vásárlása" és letöltése
+
+
 ### Teszt 12: CAFF keresése
+
+
 
